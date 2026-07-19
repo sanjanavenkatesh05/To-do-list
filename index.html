@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vanilla JS To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="app-container">
+        <header>
+            <h1>Task Master</h1>
+            <p>Day 3: JavaScript DOM & LocalStorage</p>
+        </header>
+
+        <section class="input-section">
+            <!-- JS Hook 1: The Input Field -->
+            <input type="text" id="todo-input" placeholder="What needs to be done?">
+
+            <!-- JS Hook 2: The Add Button -->
+            <button id="add-btn">Add Task</button>
+        </section>
+
+        <section class="list-section">
+            <!-- JS Hook 3: The Unordered List (Empty for now!) -->
+            <ul id="todo-list">
+                <!-- JS will inject <li> items here dynamically -->
+            </ul>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
