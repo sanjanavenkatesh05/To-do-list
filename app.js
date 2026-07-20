@@ -14,7 +14,7 @@ const todoList = document.getElementById('todo-list');
     // STEP 2: LISTEN FOR THE CLICK
     // ==========================================
     // 🚧 TASK: Add a 'click' event listener to the addBtn
-    addBtn.addEventListener('click', () => {
+    function addTask() {
 
         // 1. Get what the user typed in the input box
         const taskText = todoInput.value;
@@ -37,17 +37,22 @@ const todoList = document.getElementById('todo-list');
 
     // 🚧 TASK: Use document.createElement to make a 'button' element
     const deleteBtn = document.createElement('button');
-            deleteBtn.innerText = 'X';
-        deleteBtn.classList.add('delete-btn');
+    deleteBtn.innerText = 'X';
+    deleteBtn.classList.add('delete-btn');
+
+        const completeBtn = document.createElement('button');
+        completeBtn.innerText = '✓';
+        completeBtn.classList.add('complete-btn');
 
         // ==========================================
         // STEP 4: ADD FUNCTIONALITY TO THIS SPECIFIC TASK
         // ==========================================
 
         // Toggle strike-through when clicking the task
-        li.addEventListener('click', () => {
-            li.classList.toggle('completed');
-        });
+        completeBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    li.classList.toggle('completed');
+});
         // why : It adds the class if it isn't there and removes it if it is.
 
         // Remove the task entirely when clicking the delete button
@@ -62,7 +67,7 @@ const todoList = document.getElementById('todo-list');
         // ==========================================
         // STEP 5: PUT IT ON THE SCREEN
         // ==========================================
-
+        li.appendChild(completeBtn);
         li.appendChild(deleteBtn);
         // putting the X button inside the task item.so that task item contains its own delete button.
         todoList.appendChild(li);
@@ -71,4 +76,10 @@ const todoList = document.getElementById('todo-list');
 
         // Clear the input box for the next task
         todoInput.value = '';
-    });
+    }
+    addBtn.addEventListener('click', addTask);
+    todoInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+        addTask();
+    }
+});
