@@ -85,9 +85,21 @@ li {
     padding: 5px 10px;
     font-size: 12px;
 }
+.complete-btn {
+    margin-right: 8px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
 
+.complete-btn:hover {
+    background-color: #45a049;
+}
 /* JS will toggle this class on and off! */
-.completed span {
+.completed {
     text-decoration: line-through;
     color: #777777;
 }
